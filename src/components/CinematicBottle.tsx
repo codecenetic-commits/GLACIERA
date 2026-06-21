@@ -3,6 +3,7 @@
 import React, { forwardRef } from "react";
 import Image from "next/image";
 
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 interface CinematicBottleProps {
   // Add props if needed for specific section states
 }

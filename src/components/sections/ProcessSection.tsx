@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
+
+interface StepType { title: string; desc: string; }
 
 const steps = [
   {
@@ -86,7 +88,7 @@ const ProcessSection = () => {
   );
 };
 
-const StepContent = ({ step, index, progress }: { step: any; index: number; progress: any }) => {
+const StepContent = ({ step, index, progress }: { step: StepType; index: number; progress: MotionValue<number> }) => {
   const start = index / 3;
   const end = (index + 1) / 3;
   

@@ -21,7 +21,7 @@ const HeroSection = ({ contentRef, buttonsRef }: HeroSectionProps) => {
       // Magnetic effect for buttons
       const buttons = buttonsRef.current?.querySelectorAll("button");
       buttons?.forEach((btn) => {
-        btn.addEventListener("mousemove", (e: any) => {
+        btn.addEventListener("mousemove", (e: MouseEvent) => {
           const { clientX, clientY } = e;
           const { left, top, width, height } = btn.getBoundingClientRect();
           const x = clientX - (left + width / 2);
@@ -57,7 +57,7 @@ const HeroSection = ({ contentRef, buttonsRef }: HeroSectionProps) => {
     }, containerRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [buttonsRef]);
 
   return (
     <section

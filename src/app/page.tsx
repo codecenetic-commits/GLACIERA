@@ -32,10 +32,9 @@ export default function Home() {
 
     mm.add({
       isDesktop: "(min-width: 1024px)",
-      isTablet: "(min-width: 768px) and (max-width: 1023px)",
       isMobile: "(max-width: 767px)",
     }, (context) => {
-      const { isDesktop, isTablet, isMobile } = context.conditions as any;
+      const { isDesktop, isMobile } = context.conditions as { isDesktop: boolean; isMobile: boolean };
 
       // 1. Initial Hero Entrance
       gsap.fromTo(bottleRef.current,
@@ -78,10 +77,6 @@ export default function Home() {
           end: "bottom bottom",
           scrub: 1.5,
           invalidateOnRefresh: true,
-          onRefresh: (self) => {
-            // Ensure synchronization is locked on refresh
-            self.progress = self.progress;
-          }
         }
       });
 
